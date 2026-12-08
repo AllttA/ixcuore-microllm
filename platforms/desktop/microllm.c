@@ -31,7 +31,7 @@ static long peak_rss_kib(void){
 #endif
 }
 
-/* Same five shapes as the PSP benchmark (platforms/psp/main.c) and IXCuore OS psp/lmbench.c. */
+/* Same five shapes as the PSP benchmark (platforms/psp/main.c). */
 static const LmConfig sizes[5] = {
     { 64, 192, 2, 4, 512, 128},
     {128, 384, 4, 4, 1024, 128},

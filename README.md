@@ -241,3 +241,5 @@ next. See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/PORTING.md](docs/PORTING.md)
 
 MIT, see [LICENSE](LICENSE). Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 To cite this project, see [CITATION.cff](CITATION.cff).
+
+IXCuore MicroLLM is part of IXCuore, maintained by [AllttA](https://github.com/AllttA).

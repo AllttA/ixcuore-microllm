@@ -30,6 +30,8 @@ repository). Do not open a public issue for it. Include a model file or a prompt
 problem, and the platform. You can expect an answer within 14 days. A fix and a credit (if you
 want one) follow in the release notes.
 
+Security reports are handled by the maintainer, [AllttA](https://github.com/AllttA).
+
 ## Supported versions
 
 Only the latest release gets fixes.

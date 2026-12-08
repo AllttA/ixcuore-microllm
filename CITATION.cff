@@ -4,6 +4,7 @@ title: "IXCuore MicroLLM: a small language-model inference engine for the Sony P
 type: software
 authors:
   - alias: AllttA
+    website: "https://github.com/AllttA"
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/AllttA/ixcuore-microllm"

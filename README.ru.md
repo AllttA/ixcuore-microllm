@@ -144,3 +144,5 @@ make psp      # нужен pspdev; EBOOT.PBP копировать в ms0:/PSP/GA
 
 Участие в проекте — [CONTRIBUTING.md](CONTRIBUTING.md), перенос на другие машины —
 [docs/PORTING.md](docs/PORTING.md). Лицензия — MIT.
+
+IXCuore MicroLLM — часть IXCuore, мейнтейнер — [AllttA](https://github.com/AllttA).

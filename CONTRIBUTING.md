@@ -49,4 +49,4 @@ On Windows with WSL, build in WSL and run the Python tests from Windows with
 ## Conduct
 
 Be kind and assume good intent. Talk about code and measurements, not people. Harassment is not
-accepted. The maintainers may remove comments or contributors that break this.
+accepted. The maintainer, [AllttA](https://github.com/AllttA), may remove comments or contributors that break this.
