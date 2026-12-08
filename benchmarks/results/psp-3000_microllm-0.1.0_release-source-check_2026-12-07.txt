@@ -1,0 +1,27 @@
+# PSP-3000 (motherboard 09g, custom firmware 6.60 PROMOD-C2P), physical console, 2026-12-07.
+# App: platforms/psp built from the v0.1.0 release source (the tree packed in ixcuore-microllm-0.1.0-src.tar.gz),
+#   development build (make DEV_RETURN=1, EBOOT sha256 598e0bcd8626b35a89d998c497ff271e5a20528def2960abe0647293c7996639),
+#   launched over IXCuore OS 0.13.7's development link, nothing else running. The release EBOOT.PBP differs only
+#   by DEV_RETURN (it returns to the XMB instead of to the caller).
+# MODEL.BIN: tinystories-7m-q8.bin (sha256 dc7739bcfe568c0f9f417eea2fb8884454279e65fb79675f202fbe162879f2a6), no PROMPT.TXT.
+# Purpose: confirm that the release source gives the same tokens and speed as the earlier runs.
+# The PSP's clock is set about 2 h ahead of the PC's.
+IXCuore MicroLLM 0.1.0 PSP  2026-12-08 01:14
+cpu_mhz=333 bus_mhz=166 clock_rc=0 heap_free_kib=50443 tokens=64
+check size=2 f32 scalar_us=37685 vfpu_us=20251 max_logit_diff_x1e6=1
+check batch size=1 int8 tokens=37 ok=1 max_logit_diff_x1e6=0
+size format params model_kib us_per_token tok_s10 prompt64_batch_us_per_token last
+1 f32 139584 679 3429 2916 -1 222
+1 int8 139584 279 2264 4416 1661 222
+2 f32 984192 4367 20249 493 -1 438
+2 int8 984192 1513 10645 939 7421 438
+3 f32 3049920 13083 58305 171 -1 1243
+3 int8 3049920 4210 28231 354 18746 129
+4 f32 7155360 29708 133198 75 -1 1454
+4 int8 7155360 8842 56901 175 34075 1454
+5 f32 15735168 64571 no-memory
+5 int8 15735168 18631 118011 84 75641 1565
+model int8 dim=288 layers=6 vocab=4096 seq=128 params=7155360 heap_free_kib_after_load=41487 load_ms=521
+text: Once upon a time, there was a little girl named Lily. She had a big, red ball that she loved to play with. One day, she went to the park with her mom and dad. At the park, Lily saw a boy named Tim. Tim was playing with a ball. Lily wanted to play with
+prompt_tokens=1 ttft_ms=95 new_tokens=64 decode_tok_s10=171
+done

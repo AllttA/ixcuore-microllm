@@ -1,0 +1,20 @@
+# PHYSICAL PSP-3000 (motherboard 09g, custom firmware 6.60 PROMOD-C2P), IXCuore OS 0.9.8 built-in benchmark (psp/lmbench.c),
+# 2026-11-28 19:54 (PSP clock), CPU 333 MHz, VFPU on. Source: IXCuore OS repository docs/qa/0.9.8/psp-LM.TXT (last block).
+# The OS shell was running (UI at ~60 fps). Decode code (lm_forward, gemv kernels) is the same as src/lm.c and src/gemv.c of MicroLLM 0.1.0;
+# 0.13.4 later added only the batched prompt path. Random weights; size 5 float32 (64.5 MiB) does not fit in memory (us_per_token=-1).
+1128_195406 build=0.9.8 free_kib=3536 tokens=64 cpu_mhz=333 vfpu=1
+shell idle ui_fps10=594 (no model running)
+check size=2 scalar_us=40304 vfpu_us=20582 max_diff_x1e6=1
+size=1 dim=64 layers=2 vocab=512 params_k=139 ram_kib=679 us_per_token=3690 last=222 ui_fps10=589
+size=2 dim=128 layers=4 vocab=1024 params_k=984 ram_kib=4367 us_per_token=20561 last=438 ui_fps10=598
+size=3 dim=192 layers=6 vocab=2048 params_k=3049 ram_kib=13083 us_per_token=62951 last=1243 ui_fps10=600
+size=4 dim=288 layers=6 vocab=4096 params_k=7155 ram_kib=29708 us_per_token=141804 last=1454 ui_fps10=599
+size=5 dim=384 layers=8 vocab=4096 params_k=15735 ram_kib=64571 us_per_token=-1 last=0 ui_fps10=0
+q8 size=1 group=row ram_kib=279 us_per_token=2432 last=222 ui_fps10=571
+q8 size=2 group=row ram_kib=1513 us_per_token=11390 last=438 ui_fps10=601
+q8 size=3 group=row ram_kib=4210 us_per_token=30270 last=129 ui_fps10=597
+q8 size=4 group=row ram_kib=8842 us_per_token=60729 last=1454 ui_fps10=598
+q8 size=5 group=row ram_kib=18631 us_per_token=126170 last=1565 ui_fps10=599
+kernel 288x768 i8_us=1839 i8x2_us=1528 i8x2_vs_i8_diff_x1e6=0
+shell size=4 q8 yield_to_gpu=1 us_per_token=77988 ui_fps10=600
+shell size=4 q8 yield_to_gpu=0 us_per_token=60768 ui_fps10=598

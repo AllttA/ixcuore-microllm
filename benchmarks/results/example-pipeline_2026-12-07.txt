@@ -1,0 +1,21 @@
+# Example pipeline on the synthetic corpus (examples/make_corpus.py), PC: Xeon E5-2680 v4, Windows 10, Python 3.10, torch 2.11.0+cpu, sentencepiece 0.2.1, 2026-12-07.
+# Synthetic text: these numbers check the pipeline, they say nothing about quality on real text.
+corpus 8.06 M characters
+vocab 256: 2.13 M tokens, 3.79 characters per token
+step 200 min 0.1 train 0.774 val 0.771
+step 400 min 0.2 train 0.610 val 0.608
+step 600 min 0.4 train 0.574 val 0.564
+step 800 min 0.5 train 0.479 val 0.477
+step 1000 min 0.6 train 0.457 val 0.468
+step 1200 min 0.7 train 0.471 val 0.466
+step 1400 min 0.8 train 0.482 val 0.465
+saved build\example\run\model.pt  val loss 0.4653  ppl 1.59  steps 1500
+variant         loss     ppl  d_loss
+f32           0.4653    1.59 +0.0000
+f16           0.4653    1.59 -0.0000
+int8 row      0.4654    1.59 +0.0001
+int8 g64      0.4654    1.59 +0.0001
+int8 g32      0.4654    1.59 +0.0001
+int4 g32      0.4661    1.59 +0.0008
+exported build\example\example_f32.bin 493877 bytes
+exported build\example\example_q8.bin 131901 bytes

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "IXCuore MicroLLM: a small language-model inference engine for the Sony PSP and other small machines"
+type: software
+authors:
+  - alias: AllttA
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/AllttA/ixcuore-microllm"
+keywords:
+  - language model
+  - inference
+  - embedded
+  - TinyML
+  - PlayStation Portable
+  - VFPU
+  - quantization

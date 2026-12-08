@@ -1,0 +1,22 @@
+# python benchmarks/summarize.py benchmarks/results/psp-3000_microllm-0.1.0_standalone_2026-12-07_run*.txt
+4 runs
+size 1 f32 decode            median     3454.0 us/tok   min      3453 max      3454 spread  0.03 % last=222
+size 1 int8 decode           median     2258.0 us/tok   min      2258 max      2259 spread  0.04 % last=222
+size 1 int8 prompt64         median     1659.5 us/tok   min      1659 max      1660 spread  0.06 %
+size 2 f32 decode            median    20204.5 us/tok   min     20204 max     20205 spread  0.00 % last=438
+size 2 int8 decode           median    10642.0 us/tok   min     10642 max     10642 spread  0.00 % last=438
+size 2 int8 prompt64         median     7421.0 us/tok   min      7420 max      7421 spread  0.01 %
+size 3 f32 decode            median    58352.0 us/tok   min     58351 max     58353 spread  0.00 % last=1243
+size 3 int8 decode           median    28237.0 us/tok   min     28237 max     28238 spread  0.00 % last=129
+size 3 int8 prompt64         median    18709.0 us/tok   min     18708 max     18710 spread  0.01 %
+size 4 f32 decode            median   132353.0 us/tok   min    132349 max    132357 spread  0.01 % last=1454
+size 4 int8 decode           median    56892.5 us/tok   min     56892 max     56893 spread  0.00 % last=1454
+size 4 int8 prompt64         median    34066.5 us/tok   min     34066 max     34067 spread  0.00 %
+size 5 int8 decode           median   117952.0 us/tok   min    117951 max    117953 spread  0.00 % last=1565
+size 5 int8 prompt64         median    75597.0 us/tok   min     75597 max     75599 spread  0.00 %
+scalar_us                    median    37678.0 us/tok   min     37676 max     37679 spread  0.01 %
+vfpu_us                      median    20206.5 us/tok   min     20206 max     20208 spread  0.01 %
+heap_free_kib                median    50443.0 KiB      min     50443 max     50443 spread  0.00 %
+load_ms                      median       19.0 ms       min        19 max        19 spread  0.00 %
+ttft_ms                      median        2.0 ms       min         2 max         2 spread  0.00 %
+decode_tok_s10               median     5154.5 tok/s*10 min      5152 max      5155 spread  0.06 %

@@ -1,0 +1,27 @@
+# PSP-3000 (motherboard 09g, custom firmware 6.60 PROMOD-C2P), physical console, 2026-12-07, run 1 of 4.
+# App: platforms/psp of IXCuore MicroLLM 0.1.0, development build (make DEV_RETURN=1, EBOOT 211,982 bytes,
+#   sha256 2dfd80090ed49a46aa8ae4a4088897500612e74f86140919b130e035b8652bb2). It is the release build plus
+#   return_to_caller(), which runs only after "done" is written.
+# Launched from IXCuore OS 0.13.7 over its development link (RUN microllm): the OS exits, the app runs
+#   alone (no other app, Wi-Fi off), then starts the OS again. Nothing was pressed by hand.
+# MODEL.BIN: build/example/example_q8.bin (sha256 4317139d87759f998cd63b2befd9517d7b6f8908d2e58667b1d7668fc6b6fd7e),
+#   no PROMPT.TXT (empty prompt). The PSP's clock is set about 2 h ahead of the PC's (file fetched at 20:53 PC time).
+IXCuore MicroLLM 0.1.0 PSP  2026-12-07 22:51
+cpu_mhz=333 bus_mhz=166 clock_rc=0 heap_free_kib=50443 tokens=64
+check size=2 f32 scalar_us=37677 vfpu_us=20208 max_logit_diff_x1e6=1
+check batch size=1 int8 tokens=37 ok=1 max_logit_diff_x1e6=0
+size format params model_kib us_per_token tok_s10 prompt64_batch_us_per_token last
+1 f32 139584 679 3453 2896 -1 222
+1 int8 139584 279 2259 4426 1659 222
+2 f32 984192 4367 20204 494 -1 438
+2 int8 984192 1513 10642 939 7421 438
+3 f32 3049920 13083 58352 171 -1 1243
+3 int8 3049920 4210 28238 354 18710 129
+4 f32 7155360 29708 132354 75 -1 1454
+4 int8 7155360 8842 56892 175 34066 1454
+5 f32 15735168 64571 no-memory
+5 int8 15735168 18631 117952 84 75597 1565
+model int8 dim=64 layers=2 vocab=256 seq=128 params=123200 heap_free_kib_after_load=50175 load_ms=19
+text: One day Tom went to the beach. Tom saw a green fox near a book. The fox wanted the book. Tom gave the book to the fox. It was a good day for Tom and the fox.
+prompt_tokens=1 ttft_ms=2 new_tokens=42 decode_tok_s10=5154
+done

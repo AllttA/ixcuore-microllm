@@ -1,0 +1,21 @@
+# PPSSPP 1.20.4 (Windows x64), platforms/psp/EBOOT.PBP of IXCuore MicroLLM 0.1.0, 2026-12-07, random size-1 int8 model as MODEL.BIN.
+# EMULATOR: timings are the PC's, not the PSP's. Use for function checks (last=, text) only.
+IXCuore MicroLLM 0.1.0 PSP  2026-12-07 19:58
+cpu_mhz=333 bus_mhz=166 clock_rc=0 heap_free_kib=55563 tokens=64
+check size=2 f32 scalar_us=19385 vfpu_us=6486 max_logit_diff_x1e6=1
+check batch size=1 int8 tokens=37 ok=1 max_logit_diff_x1e6=0
+size format params model_kib us_per_token tok_s10 prompt64_batch_us_per_token last
+1 f32 139584 679 1290 7751 -1 222
+1 int8 139584 279 1489 6715 942 222
+2 f32 984192 4367 6513 1535 -1 438
+2 int8 984192 1513 7704 1298 4333 438
+3 f32 3049920 13083 17944 557 -1 1243
+3 int8 3049920 4210 21394 467 11107 129
+4 f32 7155360 29708 37535 266 -1 1454
+4 int8 7155360 8842 45126 221 20885 1454
+5 f32 15735168 64571 no-memory
+5 int8 15735168 18631 95757 104 44814 1565
+model int8 dim=64 layers=2 vocab=512 seq=128 params=139584 heap_free_kib_after_load=55271 load_ms=2
+text:t5 t9 t17 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t34 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t444 t310
+prompt_tokens=10 ttft_ms=7 new_tokens=64 decode_tok_s10=6092
+done

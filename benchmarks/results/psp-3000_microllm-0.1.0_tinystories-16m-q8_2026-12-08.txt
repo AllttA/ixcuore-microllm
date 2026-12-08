@@ -1,0 +1,26 @@
+# PSP-3000 (motherboard 09g, custom firmware 6.60 PROMOD-C2P), physical console, 2026-12-08.
+# App: platforms/psp of IXCuore MicroLLM 0.1.0 (release source), development build (make DEV_RETURN=1, EBOOT sha256
+#   598e0bcd8626b35a89d998c497ff271e5a20528def2960abe0647293c7996639), launched over IXCuore OS 0.13.7's development link,
+#   nothing else running.
+# MODEL.BIN: tinystories-16m-q8.bin (int8, one scale per row, sha256 806b24902c40235a04e0d3e2c5f25218af6ad812f4663b76ad61f3aae1b4ff77).
+#   No PROMPT.TXT: greedy, 64 tokens. The text is identical to: build/microllm generate tinystories-16m-q8.bin '' -n 64 -t 0 (desktop).
+# The PSP's clock is set about 2 h ahead of the PC's.
+IXCuore MicroLLM 0.1.0 PSP  2026-12-08 03:05
+cpu_mhz=333 bus_mhz=166 clock_rc=0 heap_free_kib=50443 tokens=64
+check size=2 f32 scalar_us=37684 vfpu_us=20250 max_logit_diff_x1e6=1
+check batch size=1 int8 tokens=37 ok=1 max_logit_diff_x1e6=0
+size format params model_kib us_per_token tok_s10 prompt64_batch_us_per_token last
+1 f32 139584 679 3429 2916 -1 222
+1 int8 139584 279 2261 4422 1663 222
+2 f32 984192 4367 20249 493 -1 438
+2 int8 984192 1513 10648 939 7421 438
+3 f32 3049920 13083 58302 171 -1 1243
+3 int8 3049920 4210 28231 354 18746 129
+4 f32 7155360 29708 133197 75 -1 1454
+4 int8 7155360 8842 56902 175 34076 1454
+5 f32 15735168 64571 no-memory
+5 int8 15735168 18631 118012 84 75644 1565
+model int8 dim=384 layers=8 vocab=4096 seq=128 params=15735168 heap_free_kib_after_load=31699 load_ms=1115
+text: Once upon a time, there was a little girl named Lily. She had a big, red ball that she loved to play with. One day, she saw a small, blue bird in her yard. The bird looked sad and helpless. Lily wanted to help the bird, so she went to her mom and asked,
+prompt_tokens=1 ttft_ms=224 new_tokens=64 decode_tok_s10=82
+done

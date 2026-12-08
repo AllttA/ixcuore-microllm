@@ -1,0 +1,5 @@
+# Training and export run on a PC; the engine itself needs none of this.
+# Versions the scripts were tested with.
+torch>=2.1          # tested: 2.11.0+cpu
+sentencepiece>=0.2  # tested: 0.2.1
+numpy>=1.24         # tested: 1.26.4

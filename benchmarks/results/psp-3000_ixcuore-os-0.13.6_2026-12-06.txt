@@ -1,0 +1,19 @@
+# PHYSICAL PSP-3000 (09g, 6.60 PROMOD-C2P), IXCuore OS 0.13.6 built-in benchmark, 2026-12-06 12:33, CPU 333 MHz (Wi-Fi off for the run), VFPU on.
+# Started over the IXCuore OS development link (RUN bench), log fetched with GET LM.TXT. Lyra's own models, knowledge base and voice are resident,
+# so only ~3.4 MiB were free: sizes 4 and 5 did not fit (-1). Same decode code as MicroLLM 0.1.0.
+1206_123331 build=0.13.6 free_kib=3440 tokens=64 cpu_mhz=333 vfpu=1
+shell idle ui_fps10=599 (no model running)
+check size=2 scalar_us=43364 vfpu_us=23165 max_diff_x1e6=1
+size=1 dim=64 layers=2 vocab=512 params_k=139 ram_kib=679 us_per_token=4071 last=222 ui_fps10=606
+size=2 dim=128 layers=4 vocab=1024 params_k=984 ram_kib=4367 us_per_token=23131 last=438 ui_fps10=597
+size=3 dim=192 layers=6 vocab=2048 params_k=3049 ram_kib=13083 us_per_token=67486 last=1243 ui_fps10=599
+size=4 dim=288 layers=6 vocab=4096 params_k=7155 ram_kib=29708 us_per_token=-1 last=0 ui_fps10=0
+size=5 dim=384 layers=8 vocab=4096 params_k=15735 ram_kib=64571 us_per_token=-1 last=0 ui_fps10=0
+q8 size=1 group=row ram_kib=279 us_per_token=2732 last=222 ui_fps10=619
+q8 size=2 group=row ram_kib=1513 us_per_token=12329 last=438 ui_fps10=593
+q8 size=3 group=row ram_kib=4210 us_per_token=32601 last=129 ui_fps10=597
+q8 size=4 group=row ram_kib=8842 us_per_token=-1 last=0 ui_fps10=0
+q8 size=5 group=row ram_kib=18631 us_per_token=-1 last=0 ui_fps10=0
+kernel 288x768 i8_us=1975 i8x2_us=1553 i8x2_vs_i8_diff_x1e6=0
+shell size=4 q8 yield_to_gpu=1 us_per_token=0 ui_fps10=0
+shell size=4 q8 yield_to_gpu=0 us_per_token=0 ui_fps10=0

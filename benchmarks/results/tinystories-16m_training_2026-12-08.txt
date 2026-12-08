@@ -1,0 +1,152 @@
+# TinyStories 15.7M model: same data, tokenizer, PC and software as tinystories-7m_training_2026-12-07.txt.
+# Commands:
+#   python training/train.py --data data/tinystories --size 5 --steps 30000 --batch 128 --lr 2e-3 --amp bf16 \
+#       --ckpt-every 1000 --log-every 500 --sample "Once upon a time" --sample "Tom and Lily went to the park" --out runs/ts16m
+#   python training/export.py runs/ts16m/model.pt --data data/tinystories --eval --eval-batches 200
+#   python training/export.py runs/ts16m/model.pt --data data/tinystories [--q8] --out ...
+#   python3 training/compare.py tinystories-7m-q8.bin tinystories-16m-q8.bin -n 100
+# Training saw 491.5 M tokens (0.90 epoch), 117.5 minutes.
+
+## train.log
+{"cfg": [384, 1024, 8, 8, 4096, 128], "args": {"data": "data\\tinystories", "size": "5", "dim": "None", "hidden": "None", "layers": "None", "heads": "None", "vocab": "None", "seq": "None", "minutes": "30", "steps": "30000", "batch": "128", "lr": "0.002", "threads": "0", "seed": "0", "amp": "bf16", "ckpt_every": "1000", "resume": "False", "log_every": "500", "out": "runs\\ts16m", "sample": "['Once upon a time', 'Tom and Lily went to the park']"}, "tokens": 543771799, "valid_tokens": 5489848, "held_out_file": true, "device": "cuda", "torch": "2.11.0+cu128", "params": 15735168}
+step 500 min 2.1 train 2.269 val 2.229
+step 1000 min 4.1 train 2.043 val 1.973
+step 1500 min 6.1 train 1.865 val 1.860
+step 2000 min 8.1 train 1.761 val 1.800
+step 2500 min 10.2 train 1.789 val 1.754
+step 3000 min 12.2 train 1.710 val 1.723
+step 3500 min 14.2 train 1.744 val 1.699
+step 4000 min 16.1 train 1.698 val 1.677
+step 4500 min 18.0 train 1.689 val 1.661
+step 5000 min 19.9 train 1.641 val 1.647
+step 5500 min 21.9 train 1.630 val 1.633
+step 6000 min 23.8 train 1.615 val 1.623
+step 6500 min 25.7 train 1.638 val 1.614
+step 7000 min 27.6 train 1.647 val 1.604
+step 7500 min 29.6 train 1.595 val 1.595
+step 8000 min 31.4 train 1.610 val 1.589
+step 8500 min 33.4 train 1.609 val 1.579
+step 9000 min 35.2 train 1.600 val 1.575
+step 9500 min 37.1 train 1.574 val 1.569
+step 10000 min 39.0 train 1.598 val 1.562
+step 10500 min 40.9 train 1.589 val 1.558
+step 11000 min 42.9 train 1.552 val 1.553
+step 11500 min 44.8 train 1.510 val 1.544
+step 12000 min 46.7 train 1.535 val 1.537
+step 12500 min 48.7 train 1.518 val 1.534
+step 13000 min 50.7 train 1.556 val 1.528
+step 13500 min 52.7 train 1.498 val 1.519
+step 14000 min 54.6 train 1.515 val 1.516
+step 14500 min 56.6 train 1.498 val 1.511
+step 15000 min 58.5 train 1.511 val 1.505
+step 15500 min 60.4 train 1.508 val 1.498
+step 16000 min 62.4 train 1.492 val 1.492
+step 16500 min 64.4 train 1.494 val 1.488
+step 17000 min 66.4 train 1.491 val 1.483
+step 17500 min 68.3 train 1.472 val 1.478
+step 18000 min 70.3 train 1.437 val 1.471
+step 18500 min 72.4 train 1.397 val 1.465
+step 19000 min 74.4 train 1.466 val 1.459
+step 19500 min 76.5 train 1.443 val 1.455
+step 20000 min 78.4 train 1.462 val 1.449
+step 20500 min 80.4 train 1.420 val 1.443
+step 21000 min 82.5 train 1.465 val 1.439
+step 21500 min 84.4 train 1.407 val 1.432
+step 22000 min 86.4 train 1.407 val 1.427
+step 22500 min 88.4 train 1.426 val 1.422
+step 23000 min 90.3 train 1.395 val 1.416
+step 23500 min 92.3 train 1.359 val 1.411
+step 24000 min 94.2 train 1.339 val 1.407
+step 24500 min 96.1 train 1.374 val 1.403
+step 25000 min 98.1 train 1.374 val 1.399
+step 25500 min 100.0 train 1.345 val 1.394
+step 26000 min 102.0 train 1.384 val 1.391
+step 26500 min 104.0 train 1.335 val 1.387
+step 27000 min 106.0 train 1.397 val 1.384
+step 27500 min 107.9 train 1.389 val 1.381
+step 28000 min 109.8 train 1.359 val 1.378
+step 28500 min 111.7 train 1.351 val 1.376
+step 29000 min 113.6 train 1.310 val 1.375
+step 29500 min 115.6 train 1.369 val 1.374
+step 30000 min 117.5 train 1.360 val 1.373
+final step 30000 val 1.3729 ppl 3.95 minutes 117.5
+greedy [Once upon a time] Once upon a time, there was a little girl named Lily. She had a big, red ball that she loved to play with. One day, she saw a small, green bug on her ball. The bug was
+greedy [Tom and Lily went to the park] Tom and Lily went to the park with their mom. They saw a big slide, a swing, and a sandbox. They wanted to try everything. They ran to the slide and took turns to go down. They laughed and shouted.
+
+## export.py --eval
+validation: valid4096.u16 (held out), 200 batches x 16 x 128 = 409600 tokens
+variant         loss     ppl  d_loss
+f32           1.3739    3.95 +0.0000
+f16           1.3739    3.95 -0.0000
+int8 row      1.3740    3.95 +0.0001
+int8 g64      1.3740    3.95 +0.0001
+int8 g32      1.3740    3.95 +0.0001
+int4 g32      1.3972    4.04 +0.0233
+
+## files (sha256)
+21ebc6e5572be878265a4d445e47d135531d744912b6e62253d54f0b6c4bf438 *tinystories-16m-f32.bin
+806b24902c40235a04e0d3e2c5f25218af6ad812f4663b76ad61f3aae1b4ff77 *tinystories-16m-q8.bin
+386a55b8600951101f54f7d966cf896c109e73ab3b010318dd88754c8a73ed8c *runs/ts16m/model.pt
+
+## training/compare.py, C engine on the desktop (scalar), greedy, 100 new tokens
+### Once upon a time
+[tinystories-7m-q8.bin] Once upon a time, there was a little girl named Lily. She had a big, red ball that she loved to play with. One day, she went to the park with her mom and dad. At the park, Lily saw a boy named Tim. Tim was playing with a ball. Lily wanted to play with Tim, so she asked, "Can I play with you?" Tim said, "Yes, let's play together!" They played with the ball and had lots of fun. After playing, Lily
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=64.1 prompt_tokens=4 prompt_ms=68.33 ttft_ms=68.40 new_tokens=100 decode_tok_s=51.5 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] Once upon a time, there was a little girl named Lily. She had a big, red ball that she loved to play with. One day, she saw a small, green bug on her ball. The bug was very persistent and would not go away. Lily wanted to play with the bug, but she did not want to hurt it. So, she decided to ignore the bug and play with her ball instead. She kicked the ball and it went very far. The bug was happy and started to play with
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=152.9 prompt_tokens=4 prompt_ms=144.79 ttft_ms=144.84 new_tokens=100 decode_tok_s=21.6 peak_rss_kib=21056)
+
+### One day, a little girl named Lily
+[tinystories-7m-q8.bin] One day, a little girl named Lily went to the park with her mom. Lily saw a big tree with a lot of leaves. She wanted to climb the tree and see the sky. Her mom said, "Be careful, Lily!" Lily started to climb the tree. She saw a bird's nest with three eggs. The eggs were red and blue. Lily wanted to touch the eggs, but her mom said, "No, Lily. The eggs are not for you." Lily was sad, but she listened to her mom.
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=81.7 prompt_tokens=8 prompt_ms=133.68 ttft_ms=133.73 new_tokens=100 decode_tok_s=51.0 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] One day, a little girl named Lily went to the park with her mom. They saw a big tree with a lot of leaves. Lily wanted to play with the leaves, so she asked her mom, "Can I play with the leaves, please?" Her mom said, "Yes, but be careful not to fall." Lily started to play with the leaves. She made a big pile and jumped in it. She laughed and had fun. But then, she saw a little bird on the tree. The bird looked sad. Lily asked
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=161.1 prompt_tokens=8 prompt_ms=322.92 ttft_ms=322.98 new_tokens=100 decode_tok_s=22.6 peak_rss_kib=21056)
+
+### Tom and his dog went to the park. The dog saw
+[tinystories-7m-q8.bin] Tom and his dog went to the park. The dog saw a big tree and wanted to play. Tom said, "Let's play hide and seek!" The dog wagged its tail and barked. Tom closed his eyes and started to count. Tom ran to hide behind the tree. The dog ran to find a good spot to hide. Tom closed his eyes and counted to ten. When he opened his eyes, he saw a big box. Tom opened the box and found a big, red ball. He was so happy! He played with the ball all
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=79.6 prompt_tokens=12 prompt_ms=187.72 ttft_ms=187.78 new_tokens=100 decode_tok_s=48.5 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] Tom and his dog went to the park. The dog saw a big tree and wanted to climb it. Tom said, "No, dog! Don't climb the tree!" But the dog did not listen. The dog started to climb the tree. Tom was scared. He yelled, "Stop, dog! Stop!" But the dog did not stop. Tom's mom came and saw the dog. She said, "Tom, you should not climb the tree. It is not safe." Tom was sad. He did not want to make his
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=158.1 prompt_tokens=12 prompt_ms=527.05 ttft_ms=527.11 new_tokens=100 decode_tok_s=22.7 peak_rss_kib=21056)
+
+### The sun was hot, so Ben
+[tinystories-7m-q8.bin] The sun was hot, so Ben and Lily took turns to play with the ball. They laughed and had fun. But then, the ball went too far and got stuck in a tree. Ben and Lily tried to get the ball, but they could not reach it. They felt sad. Ben had an idea. He said, "Let's ask the big tree for help." They went to the big tree and asked, "Can you help us get the ball?" The big tree said, "Yes, I can help you
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=80.5 prompt_tokens=7 prompt_ms=127.20 ttft_ms=127.31 new_tokens=100 decode_tok_s=48.4 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] The sun was hot, so Ben and Lily decided to play a game. They wanted to see who could jump the highest. Ben jumped first, and Lily jumped too. They both jumped very high, but they did not see the big rock in their way. Ben and Lily both fell down, but they did not get hurt. They laughed and continued to play their game. They had a fun day together, and Ben learned that it was more fun to play with friends than to jump on the rock.
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=143.0 prompt_tokens=7 prompt_ms=352.30 ttft_ms=352.36 new_tokens=96 decode_tok_s=22.7 peak_rss_kib=21056)
+
+### Mia had a red ball. She
+[tinystories-7m-q8.bin] Mia had a red ball. She loved to play with her ball in the park. One day, she saw a big tree with a hole in it. Mia was curious and wanted to see what was inside the hole. Mia went into the hole and found a small, sad bird. The bird said, "I am hungry, can you help me find some food?" Mia wanted to help the bird, so she gave it some food. The bird was very happy and thanked Mia. Mia and the bird became good friends. They played
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=77.4 prompt_tokens=7 prompt_ms=123.21 ttft_ms=123.26 new_tokens=100 decode_tok_s=47.3 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] Mia had a red ball. She loved to play with her ball in the park. One day, Mia saw a big tree with a hole in it. She thought it would be fun to put her ball in the hole. Mia put her ball in the hole and went to play with her friends. They played and played, but then the ball got stuck in the hole. Mia and her friends tried to get the ball out, but they could not. They were sad. Mia's mom saw them and said, "Don'
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=167.9 prompt_tokens=7 prompt_ms=296.15 ttft_ms=296.20 new_tokens=100 decode_tok_s=23.2 peak_rss_kib=21056)
+
+### There was a big tree in the garden. Every morning
+[tinystories-7m-q8.bin] There was a big tree in the garden. Every morning, the little girl would go to the tree and look up at the sky. She loved the bright colors and the bright colors. One day, the little girl noticed something strange. The sky was getting darker and the wind was blowing. She looked up and saw a big, dark cloud in the sky. The little girl was scared, so she ran to her mom. "Mom, what is that big, dark cloud?" she asked. Her mom smiled and said, "That is a
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=85.0 prompt_tokens=11 prompt_ms=183.69 ttft_ms=183.75 new_tokens=100 decode_tok_s=48.9 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] There was a big tree in the garden. Every morning, the sun would rise and the flowers would grow. The flowers were happy and loved the sun. One day, a little girl named Lily came to the garden. She saw the flowers and said, "Wow, you are so pretty! I want to help you grow." The flowers were happy to hear this. They knew that Lily would take good care of them. Lily watered the flowers every day. She talked to them and sang to them. The flowers grew big and strong. They were
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=142.3 prompt_tokens=11 prompt_ms=431.66 ttft_ms=431.72 new_tokens=100 decode_tok_s=22.5 peak_rss_kib=20832)
+
+### The little bird could not fly. It was sad because
+[tinystories-7m-q8.bin] The little bird could not fly. It was sad because it could not fly. The little bird wanted to help the big bird. It thought of a plan. The little bird would sing a song to help the big bird fly. The little bird sang a beautiful song. The big bird started to feel happy. It started to sing again. The little bird was happy too. It sang a beautiful song for the big bird. The big bird and the little bird became friends. They sang together every day. The big bird was not sad anymore. It was
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=73.9 prompt_tokens=11 prompt_ms=189.62 ttft_ms=189.67 new_tokens=100 decode_tok_s=45.9 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] The little bird could not fly. It was sad because it could not play with its friends. The little bird wanted to find a way to fly. It saw a big tree and thought, "Maybe if I climb the tree, I can fly." The little bird tried to climb the tree, but it was too hard. It felt sad and sat down on the ground. Then, a kind squirrel came by and saw the little bird. The squirrel said, "Don't worry, little bird. I will help you fly." The squirrel climbed the
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=136.7 prompt_tokens=11 prompt_ms=485.78 ttft_ms=485.90 new_tokens=100 decode_tok_s=22.3 peak_rss_kib=21056)
+
+### Max wanted to help his mom in the kitchen. He
+[tinystories-7m-q8.bin] Max wanted to help his mom in the kitchen. He saw a big bowl on the table. Max thought, "I can use the bowl to make a cake!" Max put the bowl on the table and started to mix the cake. He mixed and mixed until the cake was ready. Max was very happy. But then, Max's friend, a little bird named Lily, came into the kitchen. She saw the cake and said, "Max, that is not for you! That is for the cake!" Max was sad, but he listened to
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=73.1 prompt_tokens=11 prompt_ms=198.64 ttft_ms=198.70 new_tokens=100 decode_tok_s=48.5 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] Max wanted to help his mom in the kitchen. He saw a big bowl of soup on the table. Max thought, "I can use the soup to make a yummy soup for my mom!" Max tried to reach the soup, but it was too high. He jumped and jumped, but he could not get it. Max was sad. Then, Max had an idea. He found a chair and pushed it to the table. Max climbed on the chair and reached for the soup. He was so happy! But when he tried to eat the soup,
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=142.5 prompt_tokens=11 prompt_ms=442.06 ttft_ms=442.11 new_tokens=100 decode_tok_s=22.8 peak_rss_kib=21056)
+
+### Sara found a shiny box under her bed. When she opened it,
+[tinystories-7m-q8.bin] Sara found a shiny box under her bed. When she opened it, she saw a note inside. The note said, "Surprise! This box is for you, Sara!" Sara was so happy. She opened the box and found a big, red ball. She played with the ball all day and forgot about the note.
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=66.4 prompt_tokens=14 prompt_ms=279.59 ttft_ms=279.66 new_tokens=53 decode_tok_s=51.2 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] Sara found a shiny box under her bed. When she opened it, she saw a pretty necklace with a big heart. Sara was so happy and put the necklace around her neck. She felt like a princess. Sara went to show her mom the necklace. But when she showed her mom, her mom was not happy. She said, "Sara, you should not take things that are not yours. It is not nice." Sara felt sad and said, "I am sorry, Mom. I will not do it again." From that day on, Sara learned to
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=170.6 prompt_tokens=14 prompt_ms=668.85 ttft_ms=668.91 new_tokens=100 decode_tok_s=22.1 peak_rss_kib=21056)
+
+### The cat and the mouse were not friends. One day
+[tinystories-7m-q8.bin] The cat and the mouse were not friends. One day, the cat and the mouse had a race. The cat said, "I will win!" The mouse said, "No, I will win!" They ran and ran. The cat was very fast, but the mouse was faster. The cat tried to catch up, but the mouse was too fast. The cat won the race. The mouse was sad. The cat said, "I am sorry, little mouse. I will not win." The mouse said, "It is okay, cat.
+    (platform=desktop-scalar format=int8 params=7155360 load_ms=73.8 prompt_tokens=11 prompt_ms=197.08 ttft_ms=197.14 new_tokens=100 decode_tok_s=49.9 peak_rss_kib=11648)
+[tinystories-16m-q8.bin] The cat and the mouse were not friends. One day, the cat and the mouse had a big fight. The cat wanted to play with the mouse, but the mouse did not want to play with the cat. The cat was very sad and went away. The mouse was very sad too. The cat and the mouse did not play together. They did not have fun. The cat and the mouse were not friends anymore. The cat was not happy and the mouse was sad.
+    (platform=desktop-scalar format=int8 params=15735168 load_ms=165.9 prompt_tokens=11 prompt_ms=514.07 ttft_ms=514.18 new_tokens=85 decode_tok_s=21.6 peak_rss_kib=20832)
+
+tinystories-7m-q8.bin vs tinystories-16m-q8.bin: 0 of 10 greedy texts identical, mean first difference at character 69

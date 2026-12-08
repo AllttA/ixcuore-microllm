@@ -1,0 +1,32 @@
+# Not run on GitHub yet: written and checked locally (the same commands pass in WSL Ubuntu 22.04
+# with gcc 11.4 and with the pspdev v20241201 toolchain). Adjust after the first real run.
+name: ci
+on: [push, pull_request]
+jobs:
+  desktop:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and C tests (ASan + UBSan)
+        run: make && make test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Python parity tests (C against PyTorch and SentencePiece)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install sentencepiece numpy
+          python -m unittest discover -s tests/python -v
+      - name: Benchmark (desktop scalar, for the log only)
+        run: ./build/microllm bench --sizes 123
+  psp:
+    runs-on: ubuntu-22.04
+    container: pspdev/pspdev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build EBOOT.PBP (-Werror)
+        run: make psp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: microllm-psp
+          path: platforms/psp/EBOOT.PBP

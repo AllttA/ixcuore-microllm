@@ -1,0 +1,14 @@
+build/
+data/
+runs/
+*.bin
+*.pt
+platforms/psp/*.o
+platforms/psp/*.elf
+platforms/psp/*.prx
+platforms/psp/PARAM.SFO
+platforms/psp/EBOOT.PBP
+__pycache__/
+docs/img/*.png
+dist/
+models/release/
