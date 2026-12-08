@@ -38,6 +38,15 @@ Mia had a red ball. She loved to play with her ball in the park. One day, she sa
 with a hole in it. Mia was curious and wanted to see what was inside the hole. ...
 ```
 
+## Hardware demo
+
+A physical PSP-3000 runs the v0.1.0 demo EBOOT with the 7.2M int8 model: first the self-test,
+then a story from "Once upon a time" at 16.9 tokens per second, word for word the same text as
+the desktop build. The self-test is sped up 8×; the story is shown at the speed the PSP measured.
+
+- [Video, 16:9](https://youtu.be/Ynmj_w70c_s)
+- [Short, 9:16](https://youtu.be/AqXFnBJ57uo)
+
 ![Decode speed on a physical PSP-3000](docs/img/psp3000_tokens_per_second.svg)
 
 ## What problem it solves
