@@ -1,6 +1,6 @@
 # C API
 
-Three headers in `include/microllm/`, four source files in `src/`. Plain C11, no OS calls, no global
+Four headers in `include/microllm/`, four source files in `src/`. Plain C11, no OS calls, no global
 state apart from the switches listed at the end. Copy `src/` and `include/` into your project; there
 is nothing to configure.
 

@@ -58,8 +58,9 @@ yourself, for example as a GitHub release or on Hugging Face, and open an issue 
 1. **Training data**: every source with its licence and a link. The data must allow
    redistributing a model trained on it, and must contain no personal or private data (for
    example, no scraped private messages).
-2. **Licence of the weights**, compatible with that data (CC BY-SA text, for example, means
-   CC BY-SA weights).
+2. **Licence of the weights**, and why it fits the licences of the data. That depends on each
+   licence: CDLA-Sharing-1.0 places no obligations on trained results (§3.5); for share-alike
+   text such as CC BY-SA, using the same licence for the weights is the cautious choice.
 3. **How it was made**: the exact `prepare.py`, `train.py` and `export.py` commands, the
    tokenizer model, and the SHA-256 of the file.
 4. **Measurements**: validation loss in float32 and int8 (`export.py --eval`), plus `microllm

@@ -20,15 +20,19 @@ type, because the engine does not normalise Unicode; with `--keep`, typographic 
 ellipses are folded to ASCII first. `--keep` restricts the text to a character class:
 on a device whose font has 96 glyphs, keep only those 96 characters.
 
-**Licences matter.** Weights trained on text carry that text's licence terms in practice, and
-some text should not be redistributed at all (scraped private messages, personal data). Before
+**Licences matter.** Whether the terms of a training corpus apply to the trained weights depends
+on that licence and on the nature of the result; it is not settled law, and licences differ. For
+example, CDLA-Sharing-1.0 (TinyStories) says in §3.5 that it places no obligations on results of
+computational use, while for share-alike text such as CC BY-SA many projects choose to release
+the weights under the same terms. This is not legal advice. Some text should not be used for a
+published model at all (scraped private messages, personal data). Before
 you publish a model, write down where every corpus came from and under what licence. Some
 openly licensed corpora that suit small models:
 
 - TinyStories (CDLA-Sharing-1.0), English children's stories made for exactly this scale of model.
 - Project Gutenberg books that are in the public domain in your country.
-- Wikipedia (CC BY-SA 4.0). A model trained on it should be shared with attribution, under the
-  same terms.
+- Wikipedia (CC BY-SA 4.0). Whether the share-alike terms reach a model trained on it is not
+  settled; crediting Wikipedia and releasing the weights under CC BY-SA is the cautious choice.
 
 The scripts download nothing. You choose and fetch the data.
 
@@ -118,6 +122,7 @@ steps. Record of the run, with every output:
 4. Evaluate and export:
    ```sh
    python training/export.py runs/ts7m/model.pt --data data/tinystories --eval --eval-batches 200
+   python training/export.py runs/ts7m/model.pt --data data/tinystories --out tinystories-7m-f32.bin
    python training/export.py runs/ts7m/model.pt --data data/tinystories --q8 --out tinystories-7m-q8.bin
    python training/compare.py tinystories-7m-f32.bin tinystories-7m-q8.bin
    ```

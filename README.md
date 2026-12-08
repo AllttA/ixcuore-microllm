@@ -4,7 +4,8 @@
 
 A small language-model inference engine in portable C11, built for machines with a few megabytes
 of RAM and no GPU. The first target is the **Sony PSP** (MIPS Allegrex at 333 MHz, 32 or 64 MiB
-RAM, VFPU vector unit). The same source builds and runs on any desktop.
+RAM, VFPU vector unit). The same source also builds for desktop computers; it is tested on x86-64
+Linux (Ubuntu 22.04 under WSL2, gcc 11.4).
 
 It comes from IXCuore OS, a PSP homebrew shell (not public yet). There the engine
 runs an on-console assistant with no network and no cloud. This repository is the engine alone,
@@ -77,7 +78,8 @@ the trained model on the PSP, and any machine other than the PSP and an x86 desk
 
 ## Quick start (desktop)
 
-Needs a C11 compiler and `make` (Linux, macOS, or WSL on Windows).
+Needs a C11 compiler and `make`. Tested on x86-64 Ubuntu 22.04 (WSL2) with gcc 11.4; other
+systems and compilers should work but are not tested yet.
 
 ```sh
 make                 # build/microllm
@@ -165,8 +167,9 @@ loss, half the speed). It writes simple children's stories and
 nothing else. [models/README.md](models/README.md) has its card, checksums and licence notes, and
 the conditions a contributed model must meet.
 
-The models inside IXCuore OS are not released: they were trained on Wikipedia text (CC BY-SA)
-and on a dialogue dataset scraped from public chats, so we cannot relicense them.
+The models inside IXCuore OS are not released. They were trained on Wikipedia text (CC BY-SA)
+and on a dialogue dataset scraped from public chats; whether CC BY-SA terms reach the weights is
+not settled, and the chat data may contain personal data, so we keep them private.
 
 ## Limitations
 
@@ -193,12 +196,19 @@ and on a dialogue dataset scraped from public chats, so we cannot relicense them
 | [llama2.c](https://github.com/karpathy/llama2.c) | desktop | float32 (int8 in `runq.c`) | compiler auto-vectorisation | memory map | no / no | — |
 | [llama2-psp](https://github.com/caiomadeira/llama2-psp) | PSP | float32 (as far as its docs show) | not mentioned | whole file into memory | no / no | — |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | desktop, phones, GPUs | many quantization types | SIMD, GPUs | memory map | yes / yes | — |
+| [granda.org PSP runtime](https://granda.org/en/2026/05/16/an-llm-on-a-sony-psp/) | PSP-2000 | int8 (groups of 64) | scalar today, VFPU planned | not stated | not stated | output compared with llama2.c's `runq.c` |
+| [LLMPSP](https://github.com/thatblend/LLMPSP) | PSP-2000/3000/Go | 4-bit blocks, int8 KV cache | VFPU | whole model in RAM | not stated | tokenizer and kernel tests, desktop build |
 
 [docs/COMPARISON.md](docs/COMPARISON.md) has the details and sources, including the ESP32 and
-retro-PC ports. In short: llama2.c is the reference this engine's structure resembles, and
-llama2-psp ran a 260K TinyStories model on a PSP before us. What MicroLLM adds is int8 on the
-VFPU, models up to 16M parameters measured on the console, prompt batching, a prompt cache, and
-tests that tie the PSP and desktop builds together.
+retro-PC ports. In short: llama2.c is the reference this engine's structure resembles;
+llama2-psp ran a 260K TinyStories model on a PSP before us; a 2026 post on granda.org runs
+llama2.c's 15M TinyStories model in int8 on a PSP-2000 at a reported 1–2 tok/s; and LLMPSP runs a
+90M instruction-tuned Falcon-H1 model in 4-bit with VFPU kernels at a reported 2 tok/s with an
+overclock. These figures are not comparable with ours: the models, vocabularies, contexts,
+number formats, PSP models, clocks and measurement methods differ. What this project offers is a
+small engine for small models, int8 VFPU speed measured on a PSP-3000 across five sizes with
+logs, prompt batching and a prompt cache, the training pipeline, and tests that tie the PSP and
+desktop builds together.
 
 ## Contributing
 
