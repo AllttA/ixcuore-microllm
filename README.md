@@ -1,4 +1,24 @@
+<p align="center">
+  <img src="assets/banner.png" alt="IXCuore MicroLLM: lightweight language-model inference for resource-constrained hardware" width="100%">
+</p>
+
 # IXCuore MicroLLM
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-A855F7?style=flat-square&labelColor=2E1065"></a>
+  <a href="docs/ARCHITECTURE.md"><img alt="C11" src="https://img.shields.io/badge/language-C11-A855F7?style=flat-square&labelColor=2E1065"></a>
+  <a href="docs/BENCHMARKS.md"><img alt="PSP-3000" src="https://img.shields.io/badge/tested%20on-PSP--3000-A855F7?style=flat-square&labelColor=2E1065"></a>
+  <a href="docs/ARCHITECTURE.md"><img alt="Offline" src="https://img.shields.io/badge/inference-offline-A855F7?style=flat-square&labelColor=2E1065"></a>
+  <a href="models/README.md"><img alt="INT8 / FP32" src="https://img.shields.io/badge/weights-INT8%20%2F%20FP32-A855F7?style=flat-square&labelColor=2E1065"></a>
+  <a href="../../releases/tag/v0.1.0"><img alt="Release v0.1.0" src="https://img.shields.io/badge/release-v0.1.0-A855F7?style=flat-square&labelColor=2E1065"></a>
+</p>
+
+<p align="center">
+  <a href="../../releases/tag/v0.1.0"><b>Download v0.1.0</b></a> ·
+  <a href="docs/">Documentation</a> ·
+  <a href="docs/BENCHMARKS.md">Benchmarks</a> ·
+  <a href="docs/TRAINING.md">Training guide</a>
+</p>
 
 *[Русская версия](README.ru.md)*
 
