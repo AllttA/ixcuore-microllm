@@ -2,9 +2,8 @@
 # Builds and checks a release, then packs it with checksums.
 #   tools/release.sh 0.1.0                # PSPDEV must point to a pspdev toolchain (tools/build_psp.sh)
 # Output in dist/:
-#   ixcuore-microllm-<v>-src.tar.gz    every file of the repository that Git would publish (no build/,
-#                                      data/, runs/), with fixed dates and owners: the same tree gives the
-#                                      same archive bytes
+#   ixcuore-microllm-<v>-src.tar.gz    the committed tree (git archive HEAD); before the first commit, every file
+#                                      .gitignore allows. Same commit, same archive bytes
 #   ixcuore-microllm-<v>-psp.zip       PSP/GAME/MICROLLM/EBOOT.PBP plus README, LICENSE, notices
 #   SHA256SUMS
 #   MODELS="a.bin b.bin" tools/release.sh 0.1.0   also copies those model files into dist/, so one
@@ -33,10 +32,17 @@ PSPDEV="${PSPDEV:-/usr/local/pspdev}" PATH="${PSPDEV:-/usr/local/pspdev}/bin:$PA
 out="dist"
 rm -rf "$out" && mkdir -p "$out"
 name="ixcuore-microllm-$v"
-# The publishable file list: tracked files, or (before the first commit) everything .gitignore allows
-{ git ls-files; git ls-files --others --exclude-standard; } | sort -u | grep -v '^dist/' > "$out/files.txt"
-tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
-    --transform "s,^,$name/," -cf - -T "$out/files.txt" | gzip -9 -n > "$out/$name-src.tar.gz"
+# Source archive. With a commit: exactly the committed files, line endings and modes (git archive),
+# whatever the checkout looks like on disk. Before the first commit: every file .gitignore allows,
+# with normal modes.
+if git rev-parse -q --verify HEAD >/dev/null; then
+    git archive --format=tar --prefix="$name/" HEAD | gzip -9 -n > "$out/$name-src.tar.gz"
+else
+    { git ls-files; git ls-files --others --exclude-standard; } | sort -u | grep -v '^dist/' > "$out/files.txt"
+    tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner --mode=go-w,a-x,a+X \
+        --transform "s,^,$name/," -cf - -T "$out/files.txt" | gzip -9 -n > "$out/$name-src.tar.gz"
+    rm "$out/files.txt"
+fi
 
 # PSP archive: fixed order and dates, so the same EBOOT gives the same zip
 python3 - "$out/$name-psp.zip" "$SOURCE_DATE_EPOCH" <<'PY'
@@ -54,6 +60,5 @@ with zipfile.ZipFile(dest, "w") as z:
         info.external_attr = 0o644 << 16
         z.writestr(info, Path(src).read_bytes())
 PY
-rm "$out/files.txt"
 for m in ${MODELS:-}; do cp -- "$m" "$out/"; done
 (cd "$out" && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
