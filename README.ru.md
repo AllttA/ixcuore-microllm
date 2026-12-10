@@ -142,6 +142,12 @@ make psp      # нужен pspdev; EBOOT.PBP копировать в ms0:/PSP/GA
 Наши цифры с ними не сравнимы: модели, словари, контекст, квантизация, модели PSP, частоты и
 способы замера разные. Подробно — в [docs/COMPARISON.md](docs/COMPARISON.md).
 
+## Упоминания в сообществе
+
+- [GameBrew](https://www.gamebrew.org/wiki/IXCuore_MicroLLM_PSP) — IXCuore MicroLLM в каталоге homebrew для PSP
+- [Reddit, r/PSP](https://www.reddit.com/r/PSP/comments/1ygdub2/i_released_an_opensource_language_model_engine/) — исходное обсуждение релиза
+- [YouTube](https://youtu.be/Ynmj_w70c_s) — демонстрация на физической PSP-3000
+
 ## Ограничения
 
 - Только маленькие модели: эталонная пишет детские сказки и далека от ассистента общего назначения.

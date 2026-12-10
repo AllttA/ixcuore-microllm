@@ -239,6 +239,12 @@ small engine for small models, int8 VFPU speed measured on a PSP-3000 across fiv
 logs, prompt batching and a prompt cache, the training pipeline, and tests that tie the PSP and
 desktop builds together.
 
+## Community coverage
+
+- [GameBrew](https://www.gamebrew.org/wiki/IXCuore_MicroLLM_PSP): IXCuore MicroLLM in the PSP homebrew catalogue
+- [Reddit, r/PSP](https://www.reddit.com/r/PSP/comments/1ygdub2/i_released_an_opensource_language_model_engine/): original release discussion
+- [YouTube](https://youtu.be/Ynmj_w70c_s): demonstration on a physical PSP-3000
+
 ## Contributing
 
 Ports to other small machines are the most valuable contribution: PS Vita, Nintendo DS/3DS,
