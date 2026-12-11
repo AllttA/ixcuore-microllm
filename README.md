@@ -161,7 +161,8 @@ Needs the [pspdev](https://github.com/pspdev/pspdev) toolchain (`psp-config` on 
 make psp                        # platforms/psp/EBOOT.PBP
 ```
 
-Or take the built `EBOOT.PBP` from the release (`ixcuore-microllm-0.1.0-psp.zip`).
+Or take the built `EBOOT.PBP` from the release (`ixcuore-microllm-0.1.0-psp.zip`), or install it
+straight on the PSP from [PSPStore](https://pspstore.baboonlabs.io/app/ixcuore-microllm) (with the 7.2M int8 model).
 
 1. Copy `EBOOT.PBP` to `ms0:/PSP/GAME/MICROLLM/`.
 2. Optionally copy a model as `MODEL.BIN` (for example `tinystories-7m-q8.bin`) and a one-line
@@ -254,6 +255,7 @@ desktop builds together.
 
 ## Community coverage
 
+- [PSPStore](https://pspstore.baboonlabs.io/app/ixcuore-microllm): install on the PSP from the store
 - [GameBrew](https://www.gamebrew.org/wiki/IXCuore_MicroLLM_PSP): IXCuore MicroLLM in the PSP homebrew catalogue
 - [Reddit, r/PSP](https://www.reddit.com/r/PSP/comments/1ygdub2/i_released_an_opensource_language_model_engine/): original release discussion
 - [YouTube](https://youtu.be/Ynmj_w70c_s): demonstration on a physical PSP-3000

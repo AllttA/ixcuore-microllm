@@ -124,7 +124,8 @@ make psp      # нужен pspdev; EBOOT.PBP копировать в ms0:/PSP/GA
 
 На PSP: `EBOOT.PBP` (из релиза или `make psp`) в `ms0:/PSP/GAME/MICROLLM/`, рядом по желанию
 модель как `MODEL.BIN` и однострочная подсказка `PROMPT.TXT`. Нужна custom firmware или другой
-способ запуска homebrew.
+способ запуска homebrew. Можно также установить приложение с моделью 7,2M int8 прямо на PSP
+из [PSPStore](https://pspstore.baboonlabs.io/app/ixcuore-microllm).
 
 Библиотека — четыре файла в `src/`; полный пример — [examples/minimal.c](examples/minimal.c),
 описание API — [docs/API.md](docs/API.md).
@@ -156,6 +157,7 @@ make psp      # нужен pspdev; EBOOT.PBP копировать в ms0:/PSP/GA
 
 ## Упоминания в сообществе
 
+- [PSPStore](https://pspstore.baboonlabs.io/app/ixcuore-microllm) — установка на PSP из магазина
 - [GameBrew](https://www.gamebrew.org/wiki/IXCuore_MicroLLM_PSP) — IXCuore MicroLLM в каталоге homebrew для PSP
 - [Reddit, r/PSP](https://www.reddit.com/r/PSP/comments/1ygdub2/i_released_an_opensource_language_model_engine/) — исходное обсуждение релиза
 - [YouTube](https://youtu.be/Ynmj_w70c_s) — демонстрация на физической PSP-3000
