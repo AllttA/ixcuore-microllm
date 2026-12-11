@@ -102,8 +102,20 @@ running, 2026-12-07):
   matches SentencePiece on all 311 test lines.
 - The PSP app (`EBOOT.PBP`) is 213 KB, including the engine, tokenizer, sampler and benchmark.
 
-**Not measured yet:** other PSP models (PSP-1000, PSP-2000, PSP Go), a multi-token prompt with
-the trained model on the PSP, and any machine other than the PSP and an x86 desktop.
+**Which PSP runs which model** (generation speed of the trained v0.1.0 models):
+
+| model | PSP-1000 (tested by [GameBrew](https://www.gamebrew.org/wiki/IXCuore_MicroLLM_PSP)) | PSP-2000 | PSP-3000 (tested by us) |
+|---|---|---|---|
+| 7.2M int8 | 15.9 tok/s | expected to work, not tested | 17.1 tok/s |
+| 15.7M int8 | 8.0 tok/s | expected to work, not tested | 8.2 tok/s |
+| 7.2M float32 | not enough memory | expected to work, not tested | 7.4 tok/s |
+
+"Not enough memory" is about this model, not every float32 model. Details:
+[PSP compatibility](docs/BENCHMARKS.md#psp-compatibility). Thanks to GameBrew for independent
+PSP-1000 hardware testing.
+
+**Not measured yet:** PSP-2000 and PSP Go, a long prompt with the trained model on the PSP, and any
+machine other than the PSP and an x86 desktop.
 
 ## Quick start (desktop)
 
@@ -155,7 +167,8 @@ Or take the built `EBOOT.PBP` from the release (`ixcuore-microllm-0.1.0-psp.zip`
 2. Optionally copy a model as `MODEL.BIN` (for example `tinystories-7m-q8.bin`) and a one-line
    prompt as `PROMPT.TXT` next to it.
 3. Run it from the XMB. It needs custom firmware or another way to run homebrew. Extended memory
-   (PSP-2000/3000) gives the app about 49 MiB; a PSP-1000 has less, which has not been measured.
+   (PSP-2000/3000) gives the app about 49 MiB; on a PSP-1000 it has about 22 MiB
+   (GameBrew's test), so use an int8 model there.
 
 The app checks the VFPU against the C code and benchmarks the five sizes. If a model is present,
 it generates from your prompt. Everything goes to the screen and to `RESULTS.TXT`.

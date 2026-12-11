@@ -1,12 +1,14 @@
 # Benchmarks
 
-Every number here comes from a log in [`benchmarks/results/`](../benchmarks/results/). Each log
-says where it was measured. There are three kinds, and they are never mixed:
+Every number here comes from a log in [`benchmarks/results/`](../benchmarks/results/), except the
+third-party PSP-1000 report, which is marked. Each log says where it was measured. The kinds are
+never mixed:
 
 | Label | Meaning |
 |---|---|
 | **PSP-3000** | a physical Sony PSP-3000 (motherboard 09g, custom firmware 6.60 PROMOD-C2P), CPU at 333 MHz |
 | **PPSSPP** | the PPSSPP 1.20.4 emulator on a PC. Its timings are the PC's, so we use it **only for functional checks** |
+| **Third party** | a physical console tested by someone else with the v0.1.0 release, as they reported it |
 | **Desktop** | `build/microllm` on an Intel Xeon E5-2680 v4 (WSL2, Ubuntu 22.04, gcc 11.4, `-O2`, one thread), using the portable scalar C kernels |
 
 Nothing on this page is an estimate. Where we have no measurement, the table says so.
@@ -229,8 +231,9 @@ token), 64 greedy tokens. Logs:
   not only on the random weights of the synthetic benchmark.
 - The time to first token here covers a one-token prompt. For longer prompts use the synthetic
   figure for the same shape (size 4, int8): **34.1 ms per prompt token** in batches of four. A
-  64-token prompt therefore costs about 2.2 s before the first new token. A run with a real
-  multi-token prompt on the PSP has not been done: the development link cannot send `PROMPT.TXT`.
+  64-token prompt therefore costs about 2.2 s before the first new token. These
+  runs have no longer prompt, because the development link cannot send `PROMPT.TXT`; the
+  [PSP-1000 runs](#psp-1000-third-party) below have 18 and 9 tokens.
 - Generation speed matches the synthetic benchmark for the same shape (17.6 and 7.56 tok/s there),
   as it should: speed does not depend on the weights' values. The small gap is sampling and text
   output, which the synthetic loop does not do.
@@ -259,6 +262,45 @@ yummy soup". All twenty texts are in the record; the two models part after 69 ch
 average. At half
 the speed, the 7.2M model stays the default; the 15.7M int8 file is published as an option for
 anyone who prefers quality to speed.
+
+## PSP compatibility
+
+Generation speed of the released v0.1.0 models, and who tested them:
+
+| model file | engine block | PSP-1000 (tested by GameBrew) | PSP-2000 | PSP-3000 (tested by us) |
+|---|---|---|---|---|
+| `tinystories-7m-q8.bin` (7.2M int8) | 8,842 KiB | 15.9 tok/s | expected, not tested | 17.1 tok/s |
+| `tinystories-16m-q8.bin` (15.7M int8) | 18,631 KiB | 8.0 tok/s | expected, not tested | 8.2 tok/s |
+| `tinystories-7m-f32.bin` (7.2M float32) | 29,708 KiB | not enough memory | expected, not tested | 7.4 tok/s |
+
+"Expected": the block is smaller than the heap measured on a PSP-3000, which has the same 64 MiB
+of RAM, but nobody has run it. "Not enough memory" is about this file only; a smaller float32
+model may fit.
+
+### PSP-1000 (third party)
+
+A physical PSP-1000 with firmware 6.61 ARK-4, 333 MHz (bus 166 MHz), public v0.1.0 release,
+December 2026. Thanks to [GameBrew](https://www.gamebrew.org/wiki/IXCuore_MicroLLM_PSP) for
+independent PSP-1000 hardware testing. The app had 22,795 KiB of heap.
+
+| trained model | load | heap left after load | prompt | time to first token | generation (64 tokens) |
+|---|---|---|---|---|---|
+| 7.2M int8 | 726 ms | 13,839 KiB | 18 tokens | 553 ms | 15.9 tok/s |
+| 15.7M int8 | 1,561 ms | 4,051 KiB | 9 tokens | 718 ms | 8.0 tok/s |
+| 7.2M float32 | `refused: no memory` | — | — | — | — |
+
+- The **synthetic** benchmark of the 7.2M int8 shape gave 17.4 tok/s (17.6 on our PSP-3000). That is
+  engine speed on random weights, not text generation.
+- The int8 batch check passed with a logit difference of 0.
+- The times to first token cannot be compared with the PSP-3000 ones above, which are for a
+  one-token prompt.
+
+**Synthetic 15.7M int8 says `no-memory`, yet the trained model of that shape runs.** The benchmark
+quantizes its own random weights: while it holds the 18,631 KiB block, `lm_init_random_q8` asks for
+a temporary float32 buffer of 6,144 KiB (the 4,096 × 384 embedding). Together that is 24,775 KiB,
+more than the 22,795 KiB heap. A released model is already int8 and is read straight into the
+block, without that buffer. This comes from the source code and the sizes; the log does not show
+which allocation failed.
 
 ## Desktop reference (scalar C)
 

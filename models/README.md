@@ -30,6 +30,8 @@ to `EBOOT.PBP` in `ms0:/PSP/GAME/MICROLLM/`.
 - **Quality:** held-out loss 1.4629 (float32) and 1.4630 (int8), perplexity 4.32, on 409,600
   tokens of `TinyStoriesV2-GPT4-valid.txt`.
 - **Speed on a PSP-3000:** 17.1 tok/s (int8), 7.4 tok/s (float32).
+- **Speed on a PSP-1000** (tested by GameBrew): 15.9 tok/s (int8), and 8.0 tok/s for the 15.7M
+  int8 model below. The float32 file does not fit in its memory.
 - **The 15.7M option** (dim 384, 8 layers, 8 heads, hidden 1,024, same data and tokenizer):
   held-out loss 1.3740 in int8 (perplexity 3.95), 8.2 tok/s on a PSP-3000, about half the speed of
   the 7.2M model. Only the int8 file is released: float32 (63 MB) does not fit in a PSP. Comparison
